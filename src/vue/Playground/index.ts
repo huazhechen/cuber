@@ -31,19 +31,6 @@ export default class Playground extends Vue {
   height: number = 0;
   size: number = 0;
 
-  start: number = 0;
-  now: number = 0;
-  get score() {
-    let diff = this.now - this.start;
-    let minute = Math.floor(diff / 1000 / 60);
-    diff = diff % (1000 * 60);
-    let second = Math.floor(diff / 1000);
-    diff = diff % 1000;
-    let ms = Math.floor(diff / 100);
-    let time = (minute > 0 ? minute + ":" : "") + (Array(2).join("0") + second).slice(-2) + "." + ms;
-    return time + "/" + this.cuber.cube.history.moves;
-  }
-
   renderer: THREE.WebGLRenderer;
   constructor() {
     super();
@@ -90,7 +77,6 @@ export default class Playground extends Vue {
   }
 
   mounted() {
-    this.shuffle();
     if (this.$refs.cuber instanceof Element) {
       let cuber = this.$refs.cuber;
       cuber.appendChild(this.renderer.domElement);
@@ -101,30 +87,11 @@ export default class Playground extends Vue {
 
   loop() {
     requestAnimationFrame(this.loop.bind(this));
-    if (this.cuber.cube.history.moves == 0) {
-      this.start = 0;
-      this.now = 0;
-    } else {
-      if (this.start == 0) {
-        this.start = new Date().getTime();
-      }
-      if (!this.cuber.cube.complete) {
-        this.now = new Date().getTime();
-      }
-    }
     if (this.cuber.dirty || this.cuber.cube.dirty) {
       this.renderer.clear();
       this.renderer.render(this.cuber.scene, this.cuber.camera);
       this.cuber.dirty = false;
       this.cuber.cube.dirty = false;
     }
-  }
-
-  shuffle() {
-    this.cuber.cube.twister.twist("*");
-    this.menu = false;
-    this.context.lock = false;
-    this.start = 0;
-    this.now = 0;
   }
 }

@@ -16,7 +16,7 @@ import Icon from "../Icon";
     tune: Tune
   }
 })
-export default class Player extends Vue {
+export default class Algs extends Vue {
   @Provide("cuber")
   cuber: Cuber;
 
