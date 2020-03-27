@@ -1,20 +1,12 @@
 import Vue from "vue";
-import { Component, Inject, Prop, Watch } from "vue-property-decorator";
-import Tune from "../Tune";
-import Context from "../context";
+import { Component, Prop } from "vue-property-decorator";
 import Preferance from "../../cuber/preferance";
 import cuber from "../../cuber";
 
 @Component({
-  template: require("./index.html"),
-  components: {
-    tune: Tune
-  }
+  template: require("./index.html")
 })
 export default class Config extends Vue {
-  @Inject("context")
-  context: Context;
-
   @Prop({ required: true })
   value: boolean;
 
@@ -40,7 +32,10 @@ export default class Config extends Vue {
   }
 
   reset() {
-    this.preferance.order = 3;
-    this.preferance.frames = 30;
+    this.preferance.scale = 50;
+    this.preferance.perspective = 50;
+    this.preferance.angle = 63;
+    this.preferance.gradient = 67;
+    this.preferance.brightness = 80;
   }
 }

@@ -1,6 +1,5 @@
 import Vue from "vue";
-import { Component, Inject, Prop } from "vue-property-decorator";
-import Context from "../context";
+import { Component, Prop } from "vue-property-decorator";
 import Preferance from "../../cuber/preferance";
 import cuber from "../../cuber";
 
@@ -8,9 +7,6 @@ import cuber from "../../cuber";
   template: require("./index.html")
 })
 export default class Tune extends Vue {
-  @Inject("context")
-  context: Context;
-
   @Prop({ required: true })
   value: boolean;
 
@@ -24,6 +20,7 @@ export default class Tune extends Vue {
 
   width: number = 0;
   height: number = 0;
+  size: number = 0;
   preferance: Preferance;
   constructor() {
     super();
@@ -31,8 +28,13 @@ export default class Tune extends Vue {
   }
 
   mounted() {
+    this.resize();
+  }
+
+  resize() {
     this.width = window.innerWidth;
     this.height = window.innerHeight;
+    this.size = Math.ceil(Math.min(this.width / 6, this.height / 12)) * 0.95;
   }
 
   reset() {
