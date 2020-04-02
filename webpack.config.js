@@ -1,8 +1,9 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
+const WorkboxPlugin = require("workbox-webpack-plugin");
 
-module.exports = (env, argv) => ({
+module.exports = () => ({
   entry: {
     index: "./src/index.ts"
   },
@@ -58,12 +59,6 @@ module.exports = (env, argv) => ({
     },
     extensions: ["*", ".js", ".ts", ".json"]
   },
-  devServer: {
-    historyApiFallback: true,
-    noInfo: true,
-    overlay: true,
-    disableHostCheck: true
-  },
   performance: {
     hints: false
   },
@@ -77,7 +72,11 @@ module.exports = (env, argv) => ({
         minifyCSS: true
       }
     }),
-    new CleanWebpackPlugin()
+    new CleanWebpackPlugin(),
+    new WorkboxPlugin.GenerateSW({
+      skipWaiting: true,
+      clientsClaim: true
+    })
   ],
-  devtool: argv.mode === "production" ? "" : "#cheap-module-eval-source-map"
+  devtool: ""
 });
