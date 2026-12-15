@@ -4,7 +4,7 @@
 
 - 地址: <https://cuber.cheesefans.com>
 
-  <img width="120px" src="https://gitee.com/huazhechen/cuber/raw/master/resource/icon.png"  alt="icon"/>
+  <img width="120px" src="resource/icon.png"  alt="icon"/>
 
 - 使用过程中发现任何问题, 或者有任何需求和想法, 欢迎联系作者:
   > 微信: huazhechen
@@ -48,81 +48,81 @@
 
 - 触控操作
 
-  ![touch](https://gitee.com/huazhechen/cuber/raw/master/screenshot/touch.gif)
+  ![touch](screenshot/touch.webp)
 
 - 撤销操作
 
-  ![undo](https://gitee.com/huazhechen/cuber/raw/master/screenshot/undo.gif)
+  ![undo](screenshot/undo.webp)
 
 - 操作历史
 
-  ![history](https://gitee.com/huazhechen/cuber/raw/master/screenshot/history.gif)
+  ![history](screenshot/history.webp)
 
 - 自定义打乱
 
-  ![scramble](https://gitee.com/huazhechen/cuber/raw/master/screenshot/scramble.gif)
+  ![scramble](screenshot/scramble.webp)
 
 - 复盘
 
-  ![replay](https://gitee.com/huazhechen/cuber/raw/master/screenshot/replay.gif)
+  ![replay](screenshot/replay.webp)
 
 ## [复原教程](https://huazhechen.gitee.io/cuber/?mode=algs)
 
 - 公式播放
 
-  ![algs-player](https://gitee.com/huazhechen/cuber/raw/master/screenshot/algs-player.gif)
+  ![algs-player](screenshot/algs-player.webp)
 
 * 公式列表
 
-  ![algs-list](https://gitee.com/huazhechen/cuber/raw/master/screenshot/algs-list.gif)
+  ![algs-list](screenshot/algs-list.webp)
 
 - 播放控制
 
-  ![algs-step](https://gitee.com/huazhechen/cuber/raw/master/screenshot/algs-step.gif)
+  ![algs-step](screenshot/algs-step.webp)
 
 ## [动画制作](https://huazhechen.gitee.io/cuber?mode=director)
 
 - 场景布置与截图
 
-  ![snap](https://gitee.com/huazhechen/cuber/raw/master/screenshot/snap.gif)
+  ![snap](screenshot/snap.webp)
 
 - 动画编写与播放
 
-  ![action](https://gitee.com/huazhechen/cuber/raw/master/screenshot/action.gif)
+  ![action](screenshot/action.webp)
 
 - 导出 gif
 
-  ![gif](https://gitee.com/huazhechen/cuber/raw/master/screenshot/gif.gif)
+  ![gif](screenshot/gif.webp)
 
 - 自由涂色
 
-  ![colorize](https://gitee.com/huazhechen/cuber/raw/master/screenshot/colorize.gif)
+  ![colorize](screenshot/colorize.webp)
 
 - 输出配置
 
-  ![output](https://gitee.com/huazhechen/cuber/raw/master/screenshot/output.gif)
+  ![output](screenshot/output.webp)
 
 - 动画共享
 
-  ![output](https://gitee.com/huazhechen/cuber/raw/master/screenshot/share.gif)
+  ![output](screenshot/share.webp)
 
 ## 配置选项
 
 - 阶数选择
 
-  ![order](https://gitee.com/huazhechen/cuber/raw/master/screenshot/order.gif)
+  ![order](screenshot/order.webp)
 
 - 操作设置
 
-  ![control](https://gitee.com/huazhechen/cuber/raw/master/screenshot/control.gif)
+  ![control](screenshot/control.webp)
 
 - 外观设置
 
-  ![appear](https://gitee.com/huazhechen/cuber/raw/master/screenshot/appear.gif)
+  ![appear](screenshot/appear.webp)
 
 - 主题设置
 
-  ![theme](https://gitee.com/huazhechen/cuber/raw/master/screenshot/theme.gif)
+  ![theme](screenshot/theme.webp)
 
 ## 技术栈
 
