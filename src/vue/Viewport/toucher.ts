@@ -12,6 +12,10 @@ export default class Toucher {
     document.addEventListener("mousemove", this.mouse);
     document.addEventListener("mouseup", this.mouse);
   }
+  dispose(): void {
+    for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"] as const) document.removeEventListener(type, this.touch);
+    for (const type of ["mousedown", "mousemove", "mouseup"] as const) document.removeEventListener(type, this.mouse);
+  }
   dom: HTMLElement;
   callback: (action: TouchAction) => void;
   target: EventTarget | null;
@@ -26,7 +30,8 @@ export default class Toucher {
     }
     this.dom.tabIndex = 1;
     this.dom.focus();
-    const action = new TouchAction(event.type, event.clientX, event.clientY);
+    const bounds = this.dom.getBoundingClientRect();
+    const action = new TouchAction(event.type, event.clientX - bounds.left, event.clientY - bounds.top);
     this.callback(action);
     event.returnValue = false;
     if (event.type === "mouseup") {

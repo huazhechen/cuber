@@ -6,13 +6,16 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "watch": "vite --host 0.0.0.0",
+    "dev": "vite --host 127.0.0.1",
+    "watch": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
-    "preview": "npm run build && vite preview"
+    "preview": "npm run build && vite preview",
+    "test": "npm run build && node tests/engine.mjs && npm run offline && node tests/smoke.mjs && node tests/mobile.mjs && node tests/local.mjs && node tests/variants.mjs",
+    "offline": "tsc --noEmit && node scripts/offline.mjs"
   },
   "dependencies": {
     "clipboard": "2.0.11",
+    "gan-web-bluetooth": "3.0.2",
     "lucide-react": "1.27.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -26,6 +29,7 @@
     "@typescript-eslint/parser": "8.65.0",
     "@vitejs/plugin-react": "6.0.4",
     "eslint": "10.8.0",
+    "playwright-core": "1.66.0",
     "typescript": "7.0.2",
     "vite": "^8.1.5",
     "wrangler": "4.114.0"

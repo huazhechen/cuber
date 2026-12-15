@@ -330,7 +330,7 @@ export default class GIF {
     return best;
   }
 
-  getPixels(): void {
+  getPixels(topDown=false): void {
     const w = this.width;
     const h = this.height;
     this.x0 = w;
@@ -348,7 +348,8 @@ export default class GIF {
     for (let i = 0; i < h; i++) {
       for (let j = 0; j < w; j++) {
         from = i * w + j;
-        to = (h - i - 1) * w + j;
+        const row=topDown?i:h-i-1;
+        to = row * w + j;
         offset = from * 4;
         r = this.image[offset + 0];
         g = this.image[offset + 1];
@@ -371,8 +372,8 @@ export default class GIF {
         } else {
           this.x0 = Math.min(this.x0, j);
           this.x1 = Math.max(this.x1, j + 1);
-          this.y0 = Math.min(this.y0, h - i - 1);
-          this.y1 = Math.max(this.y1, h - i);
+          this.y0 = Math.min(this.y0, row);
+          this.y1 = Math.max(this.y1, row+1);
           this.data[to] = index;
           this.last[to] = index;
         }
@@ -386,9 +387,9 @@ export default class GIF {
     }
   }
 
-  add(image: Uint8Array): void {
+  add(image: Uint8Array,topDown=false): void {
     this.image = image;
-    this.getPixels();
+    this.getPixels(topDown);
     this.writeGraphicCtrlExt();
     this.writeImageDesc();
     this.writePixels();

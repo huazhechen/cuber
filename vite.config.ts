@@ -4,8 +4,9 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   base: "./",
   plugins: [react()],
+  server: {host:"127.0.0.1"},
   resolve: {
-    extensions: [".mjs", ".js", ".ts", ".json"],
+    extensions: [".mjs", ".js", ".ts", ".tsx", ".json"],
   },
   build: {
     outDir: "dist",
@@ -14,7 +15,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 1500,
   },
   preview: {
-    host: "0.0.0.0",
+    host: "127.0.0.1",
     port: 4173,
   },
 });

@@ -2,7 +2,7 @@
   "compilerOptions": {
     "allowJs": true,
     "target": "es2017",
-    "lib": ["dom", "dom.iterable", "es2017"],
+    "lib": ["dom", "dom.iterable", "es2019"],
     "module": "esnext",
     "jsx": "react-jsx",
     "noImplicitAny": true,
@@ -19,7 +19,7 @@
     "types": ["vite/client", "react", "react-dom"]
   },
   "include": [
-    "src/index.tsx",
+    "src/main.tsx",
     "src/global.d.ts",
     "src/data.ts",
     "src/cuber/**/*",

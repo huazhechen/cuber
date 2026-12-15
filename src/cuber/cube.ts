@@ -75,8 +75,10 @@ export default class Cube extends THREE.Group {
     tmp?.delete(layer);
   }
 
+  onMove?: (action: TwistAction) => void;
   record(action: TwistAction): void {
     this.history.record(action);
+    if (action.times % 4) this.onMove?.(action);
   }
 
   get complete(): boolean {

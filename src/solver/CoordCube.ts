@@ -45,10 +45,11 @@ export default class CoordCube {
   slice = 0;
   prun = 0;
 
+  static readonly INIT_STEPS = 46;
   static inited = 0;
 
   static Init(): void {
-    if (CoordCube.inited == 46) {
+    if (CoordCube.inited >= CoordCube.INIT_STEPS) {
       return;
     }
     if (CoordCube.inited == 0) {

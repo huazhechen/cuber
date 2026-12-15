@@ -1,3 +1,4 @@
+import { read, save } from "./session";
 import World from "./cuber/world";
 import CubeGroup from "./cuber/group";
 import { COLORS } from "./cuber/define";
@@ -33,28 +34,27 @@ export class PreferanceData {
   }
 
   load(): void {
-    const save = window.localStorage.getItem("preferance");
-    if (save) {
-      const data = JSON.parse(save);
+    const data = read("preferance", this.values) as Record<string, unknown>;
+    if (data) {
       if (data.version != this.values.version) {
         this.save();
         return;
       }
       const values = this.values as { [key: string]: string | number | boolean };
       for (const key in values) {
-        if (data[key] !== undefined) {
-          values[key] = data[key];
+        if (typeof data[key] === typeof values[key]) {
+          values[key] = data[key] as (typeof values)[string];
         }
       }
     }
   }
 
   save(): void {
-    window.localStorage.setItem("preferance", JSON.stringify(this.values));
+    save("preferance", this.values);
   }
 
   refresh(): void {
-    const self = (this as unknown) as { [key: string]: string | number | boolean };
+    const self = this as unknown as { [key: string]: string | number | boolean };
     const values = this.values as { [key: string]: string | number | boolean };
     for (const key in values) {
       self[key] = values[key];
@@ -243,9 +243,8 @@ export class PaletteData {
   }
 
   load(): void {
-    const save = window.localStorage.getItem("palette");
-    if (save) {
-      const data = JSON.parse(save);
+    const data = read("palette", this.values);
+    if (data) {
       if (data.version != this.values.version) {
         this.save();
         return;
@@ -255,14 +254,14 @@ export class PaletteData {
   }
 
   save(): void {
-    window.localStorage.setItem("palette", JSON.stringify(this.values));
+    save("palette", this.values);
   }
 
   refresh(): void {
     const colors = this.values.colors as { [key: string]: string };
     for (const key in colors) {
       const value = colors[key];
-      if (value) {
+      if (typeof value === "string" && Object.prototype.hasOwnProperty.call(COLORS, key)) {
         COLORS[key] = value;
         Cubelet.setStickerColor(key, value);
         Cubelet.BASICS[key].color.set(value);

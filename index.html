@@ -1,17 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh">
   <head>
     <meta charset="utf-8" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="viewport" content="width=device-width, user-scalable=no" />
-    <meta name="description" content="Cuber Rubik's Cube toolbox" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="魔方栈提供离线虚拟魔方、三阶求解、CFOP 公式训练、计时复盘和动画制作。" />
     <meta name="keywords" content="Rubik cube cuber virtual cube algorithms animation" />
     <link rel="icon" href="/resource/icon.png" />
-    <title>Cuber</title>
+    <title>魔方栈 · Cuber</title>
+    <style>
+      .startup {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        overflow: auto;
+        background: #f3f6fb;
+        color: #263d61;
+        text-align: center;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      .startup-panel {
+        flex: none;
+        width: 100%;
+        max-width: 440px;
+        margin: auto;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .startup-icon {
+        display: block;
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 16px;
+      }
+      .startup h1 {
+        margin: 0;
+        font:
+          500 16px/1.5 system-ui,
+          sans-serif;
+        letter-spacing: 0.08em;
+      }
+      .startup noscript {
+        display: block;
+        margin-top: 12px;
+        color: #66758a;
+        font-size: 14px;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/index.tsx"></script>
+    <div id="app">
+      <div class="startup" role="status" aria-live="polite">
+        <div class="startup-panel">
+          <svg class="startup-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="3" y="3" width="58" height="58" rx="18" fill="#e3edff" />
+            <path d="M32 12 49 21.5 32 31 15 21.5Z" fill="#729ff1" />
+            <path d="M15 24.5 30.5 33.2v18L15 42.3Z" fill="#3872d4" />
+            <path d="M49 24.5 33.5 33.2v18L49 42.3Z" fill="#234d9e" />
+          </svg>
+          <h1>正在打开魔方栈</h1>
+          <noscript>请启用 JavaScript 后重新打开。</noscript>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -523,6 +523,7 @@ export default class CubieCube {
           break;
         }
       }
+      if (ori === 3 || j === 8 || f[Util.CornerFacelet[i][ori]] !== ~~(Util.CornerFacelet[j][0] / 9)) return false;
     }
     for (i = 0; i < 12; ++i) {
       for (j = 0; j < 12; ++j) {
@@ -541,6 +542,7 @@ export default class CubieCube {
           break;
         }
       }
+      if (j === 12) return false;
     }
     return true;
   }

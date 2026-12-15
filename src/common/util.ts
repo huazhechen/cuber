@@ -27,6 +27,7 @@ export default class Util {
     }
 
     document.body.removeChild(link);
+    if (url.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
 
   static TABLE_A =
